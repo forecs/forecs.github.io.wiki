@@ -35,3 +35,10 @@ Combines Azure Policy, Role-Based Access Control (RBAC), Resource Groups, and AR
 Enables environment setup at scale (e.g., for dev/test/prod).
 Supports versioning and locking of blueprint assignments.
 Ideal for standardized deployments across subscriptions.
+
+## VNet peering vs VPN Gateway
+
+Connecting via VNet peering would require a router to be deployed in the central hub VNet, but this is not required for VNG connections.
+VNet peering works both across separate tenants and subscriptions.
+Hostname resolution is not possible for VMs connecting from different VNets through a peering connection. Azure DNS is required for these VMs to connect. However, name resolution is possible through a VNG connection.
+VNets must be connected via Global VNet Peering.
