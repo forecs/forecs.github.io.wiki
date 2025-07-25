@@ -1,3 +1,10 @@
+Azure Service Health helps user find out about problems with the Azure platform itself as well as upcoming maintenance events. You can even create alerts so you'll be notified of both planned and unplanned outages.
+
+A much more sophisticated option is Azure Machine Learning Services, which gives you full control over every stage of the machine learning process. You can use any Python-based machine learning framework, such as TensorFlow or PyTorch, train models using services such as Azure Databricks, and deploy models using services such as Azure Kubernetes Service. Azure Machine Learning Services is usually the best solution when you need to build your own custom artificial intelligence application.
+
+Azure Databricks runs Spark as well, but it's more user-friendly and easier to manage than HDInsight. 
+
+A resource group holds related resources for an Azure solution. It can include all the resources for the solution, not mandatory to located in the same AZ or Region.
 
 Feature | Azure Policy | Azure Blueprints
 -- | -- | --
@@ -20,6 +27,7 @@ Use Case: Ensure resources comply with organizational standards automatically.
 
 Azure Blueprints
 Purpose: Package and deploy a set of governance artifacts as a repeatable template.
+A blueprint is a collection of Azure Resource Manager templates plus a few other details, such as policies and user permissions.
 
 Key Features:
 
