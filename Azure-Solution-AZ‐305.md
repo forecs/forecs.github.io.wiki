@@ -10,8 +10,8 @@ Use Case | Ensure compliance with rules | Set up consistent environments across 
 
 Azure Policy 
 Purpose: Enforce governance rules across Azure resources.
-Key Features:
 
+Key Features:
 Define and enforce rules (e.g., allowed VM sizes, regions, tag requirements).
 Audit, deny, or remediate non-compliant resources.
 Supports initiative definitions (grouping multiple policies).
