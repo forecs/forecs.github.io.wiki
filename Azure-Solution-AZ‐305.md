@@ -54,6 +54,16 @@ Access Pattern | Sequential read/write | Append-only | Random read/write
 Archive Tier Support | ✅ Yes | ❌ No | ❌ No
 Best Use Case | Media, backups | Logs, telemetry | VHDs, databases
 
-<!--EndFragment-->
-</body>
-</html>
+
+## To create an Azure Data Lake (gen 2):
+
+- Create an Azure Data Storage account specifying to use a hierarchical namespace (second tab)
+- Add a file system to the Data Lake
+- Add folders in the file system for the year, month, day, and hour
+The hierarchical namespace specifies the Data Lake (Gen 2) as the object to be created. When the Data Lake is created, the normal options for the storage account (blob, table and so on) are replaced by a file system. Within the file system, the naming of the folders allows the system to decide how to scan and process, similar to a where clause in SQL, within other systems. 
+
+## Entra PIM
+Microsoft Entra Privileged Identity Management (PIM) will allow you to solve these problems by implementing resource-specific authorization rather than hierarchically-inherited authorization. It also allows you to assign 'just-in-time' access, with a set expiration, rather than permanent access.
+
+Learn more: 
+https://docs.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-eligible-visibility#azure-resource-role-approval-workflow
