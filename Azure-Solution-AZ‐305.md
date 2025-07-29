@@ -42,3 +42,18 @@ Connecting via VNet peering would require a router to be deployed in the central
 VNet peering works both across separate tenants and subscriptions.
 Hostname resolution is not possible for VMs connecting from different VNets through a peering connection. Azure DNS is required for these VMs to connect. However, name resolution is possible through a VNG connection.
 VNets must be connected via Global VNet Peering.
+
+
+## (block blobs, append blobs, and page blobs)[https://learn.microsoft.com/en-us/rest/api/storageservices/understanding-block-blobs--append-blobs--and-page-blobs]
+
+Feature | Block Blob | Append Blob | Page Blob
+-- | -- | -- | --
+Max Size | ~190.7 TiB | 5 TiB | 8 TiB
+Structure | Blocks | Append-only blocks | 512-byte pages
+Access Pattern | Sequential read/write | Append-only | Random read/write
+Archive Tier Support | ✅ Yes | ❌ No | ❌ No
+Best Use Case | Media, backups | Logs, telemetry | VHDs, databases
+
+<!--EndFragment-->
+</body>
+</html>
