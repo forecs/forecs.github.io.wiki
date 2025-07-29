@@ -44,7 +44,7 @@ Hostname resolution is not possible for VMs connecting from different VNets thro
 VNets must be connected via Global VNet Peering.
 
 
-## (block blobs, append blobs, and page blobs)[https://learn.microsoft.com/en-us/rest/api/storageservices/understanding-block-blobs--append-blobs--and-page-blobs]
+## [block blobs, append blobs, and page blobs](https://learn.microsoft.com/en-us/rest/api/storageservices/understanding-block-blobs--append-blobs--and-page-blobs)
 
 Feature | Block Blob | Append Blob | Page Blob
 -- | -- | -- | --
