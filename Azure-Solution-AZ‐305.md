@@ -67,3 +67,10 @@ Microsoft Entra Privileged Identity Management (PIM) will allow you to solve the
 
 Learn more: 
 https://docs.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-eligible-visibility#azure-resource-role-approval-workflow
+
+## Redundancy in a secondary region
+With GRS or GZRS, the data in the secondary region isn't available for read or write access unless there's a failover to the secondary region. For read access to the secondary region, configure your storage account to use read-access geo-redundant storage (RA-GRS) or read-access geo-zone-redundant storage (RA-GZRS).
+
+
+## Cosmos DB
+Azure Cosmos DB offers [multiple database APIs](https://learn.microsoft.com/en-us/azure/cosmos-db/choose-api), which include NoSQL, MongoDB, PostgreSQL, Cassandra, Gremlin, and Table. These APIs allow your applications to treat Azure Cosmos DB as if it were various other databases technologies
