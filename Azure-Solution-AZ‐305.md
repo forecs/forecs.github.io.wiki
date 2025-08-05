@@ -1,3 +1,13 @@
+First Attempt 2025/8/4
+Passing Score:  700
+Score:  551
+Exam performance was weakest in the following skill areas:
+- Design a solution for backup and disaster recovery
+- Design an application architecture
+- Design data integration
+
+
+
 Azure Service Health helps user find out about problems with the Azure platform itself as well as upcoming maintenance events. You can even create alerts so you'll be notified of both planned and unplanned outages.
 
 A much more sophisticated option is Azure Machine Learning Services, which gives you full control over every stage of the machine learning process. You can use any Python-based machine learning framework, such as TensorFlow or PyTorch, train models using services such as Azure Databricks, and deploy models using services such as Azure Kubernetes Service. Azure Machine Learning Services is usually the best solution when you need to build your own custom artificial intelligence application.
