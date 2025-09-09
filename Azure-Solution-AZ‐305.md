@@ -84,3 +84,37 @@ With GRS or GZRS, the data in the secondary region isn't available for read or w
 
 ## Cosmos DB
 Azure Cosmos DB offers [multiple database APIs](https://learn.microsoft.com/en-us/azure/cosmos-db/choose-api), which include NoSQL, MongoDB, PostgreSQL, Cassandra, Gremlin, and Table. These APIs allow your applications to treat Azure Cosmos DB as if it were various other databases technologies
+
+## PIM(
+1. 配置 PIM（Privileged Identity Management）
+
+打开 Microsoft Entra 管理中心。
+
+进入 Identity Governance > Privileged Identity Management。
+
+在 Azure AD roles 中选择需要管控的角色（如全局管理员、用户管理员）。
+
+点击 Assignments，把用户改为 Eligible（合格用户），而不是 Active（永久激活）。
+
+配置角色设置：激活时长（例如 4 小时）、是否需要审批（选择审批人）、是否要求 MFA。
+
+2. 配置 Conditional Access（条件式存取）
+
+在 Entra 管理中心，进入 Security > Conditional Access。
+
+点击 新建策略（New policy）。
+
+分配对象：用户/组（可以选 PIM 管理员、关键部门用户）、应用（如 Exchange Online、SharePoint、财务系统）。
+条件（Conditions）：位置、登录风险：高风险时阻止或强制 MFA。
+访问控制（Grant）：阻止访问，或要求 MFA、要求合规设备、要求混合 AD 加入设备等。
+会话控制（Session controls）：限制下载、限制持久会话时长。
+
+
+Azure App proxy for connecting without vpn and Enterprise App for SSO.
+Azure AD enterprise applications are essentially app registrations in Azure AD for cloud-based and on-premises applications. This is where we can manage authentication requirements and assign user access.
+https://learn.microsoft.com/en-us/entra/identity/app-proxy/application-proxy-add-on-premises-application
+
+Azure Entra App registration
+Once App1 is registered in Azure AD and configured for SSO, users who are already signed in to their Azure AD account can access the application without being prompted for authentication again.
+
+(IP flow verify)[https://learn.microsoft.com/en-us/azure/network-watcher/ip-flow-verify-overview] is a feature in Azure Network Watcher that you can use to check if a packet is allowed or denied to or from an Azure virtual machine based on the configured security and admin rules. 
