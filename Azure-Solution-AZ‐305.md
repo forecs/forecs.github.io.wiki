@@ -34,6 +34,10 @@ Audit, deny, or remediate non-compliant resources.
 Supports initiative definitions (grouping multiple policies).
 Integrated with Azure Resource Manager and Compliance Dashboard.
 Use Case: Ensure resources comply with organizational standards automatically.
+Can assign policy to subscription, management group(多个订阅的集合） and resource group.
+
+Subscription: The subscription where policy is defined and resources within that subscription can be assigned the policy definition.
+Management group: The management group where the policy is defined and resources within child management groups and child subscriptions can be assigned the policy definition. If you plan to apply the policy definition to several subscriptions, the location must be a management group that contains each subscription.
 
 Azure Blueprints
 Purpose: Package and deploy a set of governance artifacts as a repeatable template.
@@ -118,3 +122,12 @@ Azure Entra App registration
 Once App1 is registered in Azure AD and configured for SSO, users who are already signed in to their Azure AD account can access the application without being prompted for authentication again.
 
 (IP flow verify)[https://learn.microsoft.com/en-us/azure/network-watcher/ip-flow-verify-overview] is a feature in Azure Network Watcher that you can use to check if a packet is allowed or denied to or from an Azure virtual machine based on the configured security and admin rules. 
+
+Event Hub vs Event Grid https://learn.microsoft.com/en-us/azure/service-bus-messaging/compare-messaging-services
+Choose between Azure messaging services - Event Grid, Event Hubs, and Service Bus
+Event Grid: Message Queueing Telemetry Transport (MQTT) and HTTP protocols. Need programming for status change.
+Event Hubs: streaming platform and event ingestion service from various data sources. 
+high-value messages that can't be lost or duplicated, order processing, reliable asynchronous message delivery that requires polling.
+
+With an event hub, you can stream logs to non-Microsoft SIEM tools.
+with logs sending to Azure Monitor logs, you can query with Log Analytics and set up Workbooks for further analysis and alerting.
