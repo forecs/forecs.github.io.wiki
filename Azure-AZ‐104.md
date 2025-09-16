@@ -1,5 +1,10 @@
-### Custom data/user data/cloud-init 
-https://docs.microsoft.com/en-us/azure/virtual-machines/custom-data
+### tenant root management group
+Each directory is given a single top-level management group called the "Root" management group. This root management group is built into the hierarchy to have all management groups and subscriptions fold up to it. This root management group allows for global policies and Azure role assignments to be applied at the directory level. The Azure AD Global Administrator needs to elevate themselves to the User Access Administrator role of this root group initially. After elevating access, the administrator can assign any Azure role to other directory users or groups to manage the hierarchy. As administrator, you can assign your own account as owner of the root management group.
+
+
+
+### (Custom data)[https://docs.microsoft.com/en-us/azure/virtual-machines/custom-data]/user data/cloud-init 
+
 
 Custom data is made available to the VM during first startup or setup, which is called provisioning. Provisioning is the process where VM creation parameters (for example, host name, username, password, certificates, custom data, and keys) are made available to the VM. A provisioning agent, such as the [Linux Agent](https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/agent-linux) or [cloud-init](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/using-cloud-init#troubleshooting-cloud-init), processes those parameters.
 
@@ -27,10 +32,11 @@ By default every 30 minutes a synchronization cycle is run. If you have modified
 
 ### (availability set)[https://docs.microsoft.com/en-us/azure/virtual-machines/availability-set-overview]
 https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/restart-resize-error-troubleshooting#issue-error-when-resizing-an-existing-vm
-Symptom
+
+- Symptom
 The request to resize the VM has to be attempted at the original cluster that hosts the cloud service. However, the cluster does not support the requested VM size.
 
-Resolution
+- Resolution
 1. Retry the request using a smaller VM size.
 
 2. If the size of the requested VM cannot be changed：
@@ -69,3 +75,56 @@ Account credentials can be specified in one of the following ways:
 
 - UPN format (recommended) - Enter the user principal name (UPN) suffix for the user account, as configured in Microsoft Entra ID. For example, the UPN suffix of the user contosoadmin would be contosoadmin@aaddscontoso.onmicrosoft.com.
 - SAMAccountName format - Enter the account name in the SAMAccountName format. For example, the SAMAccountName of user contosoadmin would be AADDSCONTOSO\contosoadmin.
+
+### Point-to-Site (P2S) VPN + VNet Peering setup with Gateway Transit enabled. [link](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-point-to-site-routing)
+- Deploy VPN Gateway only in VNetA.
+- Enable “Allow gateway transit” in VNetA → VNetB peering.
+- Enable “Use remote gateway” in VNetB → VNetA peering.
+- P2S clients connected to VNetA will then reach both VNetA + VNetB.
+
+```code
+$SpokeRG = "SpokeRG1"
+$SpokeRM = "Spoke-RM"
+$HubRG   = "HubRG1"
+$HubRM   = "Hub-RM"
+
+$spokermvnet = Get-AzVirtualNetwork -Name $SpokeRM -ResourceGroup $SpokeRG
+$hubrmvnet   = Get-AzVirtualNetwork -Name $HubRM -ResourceGroup $HubRG
+
+Add-AzVirtualNetworkPeering `
+  -Name SpokeRMtoHubRM `
+  -VirtualNetwork $spokermvnet `
+  -RemoteVirtualNetworkId $hubrmvnet.Id `
+  -UseRemoteGateways
+
+Add-AzVirtualNetworkPeering `
+  -Name HubRMToSpokeRM `
+  -VirtualNetwork $hubrmvnet `
+  -RemoteVirtualNetworkId $spokermvnet.Id `
+  -AllowGatewayTransit
+```
+
+### ILB floating Ip for SQL Server listener
+https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/availability-group-load-balancer-portal-configure?view=azuresql
+
+### Entra tenant和Azure subscription是什么关系？[link](https://learn.microsoft.com/en-us/entra/fundamentals/how-subscriptions-associated-directory)
+Entra tenant = 身份和权限的家
+Azure subscription = 资源和计费的家
+多个subscription可以挂在一个tenant下，但一个subscription一次只能属于一个tenant。
+
+
+### Kusto 语句
+search：在指定的数据表中执行全文搜索。
+project = 类似SQL里的select，用于选择/重命名/计算列
+
+功能类似 SQL SELECT
+```code
+Event
+| where EventLevelName in ("Error", "Warning")
+| project TimeGenerated, Computer, EventID, RenderedDescription
+| order by TimeGenerated desc
+
+1. Event | search "error"
+2. Event | where EventType == "error"
+3. search in (Event) "error"
+```
