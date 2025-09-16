@@ -2,6 +2,9 @@ First Attempt 2025/8/4
 Passing Score:  700
 Score:  551
 
+Second Attempt: 2025/9/13
+Score: 811
+
 Design identity, governance, and monitoring solutions (25–30%)
 Design data storage solutions (20–25%)
 Design business continuity solutions (15–20%)
