@@ -128,3 +128,60 @@ Event
 2. Event | where EventType == "error"
 3. search in (Event) "error"
 ```
+
+
+### Private Link Service 和 Private Endpoint。
+
+简单来说，它们的区别在于**方向**和**角色**：
+
+*   **Private Endpoint (私有终结点)**：是**消费者（Client）**。它是你**连接到服务**的网络接口。
+*   **Private Link Service (私有链接服务)**：是**提供者（Server）**。它是你**创建并暴露的服务**。
+
+下图展示了Private Endpoint与Private Link Service在网络流量中的不同角色与流向：
+
+```mermaid
+flowchart TD
+    subgraph YourVNetA [消费者虚拟网络]
+        A[Workload VM]<-->B[Private Endpoint<br>消费者组件]
+    end
+
+    B-- 私有流量流向 -->C((Azure Backbone<br>Microsoft Network))
+
+    C-- 私有流量流向 -->D
+
+    subgraph YourVNetB [提供者虚拟网络]
+        D[Private Link Service<br>提供者组件]<-->E[Your Custom Service<br>e.g., App on VM, ILB]
+    end
+
+    F[Azure PaaS Service<br>e.g., Storage, SQL]<-->G[Azure Hosted<br>Private Endpoint]
+
+    B-- 私有流量流向 -->G
+```
+
+---
+
+#### 工作原理 (How It Works)
+
+| | Private Endpoint (私有终结点) | Private Link Service (私有链接服务) |
+| :--- | :--- | :--- |
+| **流量方向** | **入站 (Inbound)**：从你的VNet到服务。但它本身是接收流量的端点。 | **出站 (Outbound)**：接收从Private Endpoint来的流量，并将其转发给你的后端服务。 |
+| **网络连接** | 在你的**VNet内部**创建一个连接到特定Azure服务或你的Private Link Service的入口点。 | 在你服务的VNet中**暴露一个服务**，供其他VNet中的Private Endpoint消费。 |
+| **DNS解析** | 关键一步。配置私有DNS区域，使服务的公共URL（如`mystorage.blob.core.windows.net`）解析为Private Endpoint的**私有IP**，而不是公共IP。 | 通常与一个标准域名（如`myawesome service.region.cloudapp.azure.com`）关联，但消费者会使用你的别名。 |
+
+#### 3. 主要用途 (Primary Use Cases)
+
+| | Private Endpoint (私有终结点) | Private Link Service (私有链接服务) |
+| :--- | :--- | :--- |
+| **用于什么** | 安全地访问**Azure PaaS服务**（如Storage, SQL DB, Cosmos DB）和**其他用户创建的Private Link Service**。 | 将你**自己构建的服务**（运行在VM、AKS、负载均衡器后）变成一项“PaaS式”服务，供其他VNet安全消费。 |
+| **示例** | 让你VNet中的VM通过私有IP `10.1.0.10` 访问存储账户，而不是走公网。 | 公司A在Azure上构建了一个SaaS API。公司B想通过Private Link安全访问它，而无需公网暴露。 |
+
+#### 4. 配置与实现 (Implementation)
+
+| | Private Endpoint (私有终结点) | Private Link Service (私有链接服务) |
+| :--- | :--- | :--- |
+| **创建在哪里** | 创建在**消费者的VNet**中。 | 创建在**提供者的VNet**中（与你服务的后端实例在同一网络）。 |
+| **关联资源** | 创建时需要关联到目标资源，可以是：<br>1.  **Azure PaaS资源**（平台即服务）<br>2.  **Private Link Service**（其他用户的自定义服务） | 创建时需要关联到一个**标准负载均衡器（Standard Load Balancer）** 的后端池，该池后面是你的应用VM或集群。 |
+| **审批流程** | 如果连接的是Azure PaaS，通常自动批准。如果连接的是他人的Private Link Service，可能需要服务所有者**手动批准**。 | 你可以控制是否需要**手动批准**每一个连接你服务的Private Endpoint请求，这提供了访问管理的安全性。 |
+
+**一个简单的数据流例子：**
+公司B的VNet中的VM -> 公司B的**Private Endpoint** (IP: 10.2.0.10) -> 通过Microsoft骨干网 -> 公司A的VNet中的**Private Link Service** -> 公司A的负载均衡器 -> 公司A的后端应用VM。
