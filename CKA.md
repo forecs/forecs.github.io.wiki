@@ -67,6 +67,86 @@ Create a new ServiceAccount processor in Namespace project-hamster. Create a Rol
 
 Use Namespace project-tiger for the following. Create a DaemonSet named ds-important with image httpd:2-alpine and labels id=ds-important and uuid=18426a0b-5f59-4e10-923f-c0e078e82462. The Pods it creates should request 10 millicore cpu and 10 mebibyte memory. The Pods of that DaemonSet should run on all nodes, also controlplanes.
 
+To configure a **DaemonSet** to run on **all nodes including control-plane nodes**, you need to ensure that:
+
+1. The control-plane nodes **do not have a taint that prevents scheduling**.
+2. Your DaemonSet has a **toleration** for the control-plane taint.
+
+---
+
+### Background
+
+By default, Kubernetes control-plane nodes are tainted like this:
+
+```bash
+node-role.kubernetes.io/control-plane:NoSchedule
+```
+
+This prevents regular Pods (including DaemonSets) from being scheduled on them.
+
+---
+
+### ✅ Solution: Add a Toleration in Your DaemonSet
+
+Here’s how to modify your DaemonSet YAML:
+
+```yaml
+spec:
+  template:
+    spec:
+      tolerations:
+      - key: "node-role.kubernetes.io/control-plane"
+        operator: "Exists"
+        effect: "NoSchedule"
+```
+
+This toleration allows the DaemonSet to be scheduled on control-plane nodes.
+
+---
+
+### 📌 Optional: Check Node Taints
+
+You can verify the taints on your nodes using:
+
+```bash
+kubectl get nodes -o json | jq '.items[].spec.taints'
+```
+
+Or for a specific node:
+
+```bash
+kubectl describe node <node-name>
+```
+
+---
+
+### 🧪 Example: Full DaemonSet Snippet
+
+```yaml
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: my-daemon
+spec:
+  selector:
+    matchLabels:
+      name: my-daemon
+  template:
+    metadata:
+      labels:
+        name: my-daemon
+    spec:
+      containers:
+      - name: my-container
+        image: busybox
+        command: ["sleep", "3600"]
+      tolerations:
+      - key: "node-role.kubernetes.io/control-plane"
+        operator: "Exists"
+        effect: "NoSchedule"
+```
+
+
 12. Deployment
 
 Create a Deployment named deploy-important with 3 replicas
@@ -104,6 +184,56 @@ In Namespace project-tiger create a Pod named tigers-reunite of image httpd:2-al
 Ssh into that node and find the containerd container belonging to that Pod.
 Using command crictl, get the ID of the container, the info.runtimeType and the logs of the container
 
+crictl 是 Kubernetes 提供的一个命令行工具，用于直接与 CRI（Container Runtime Interface） 交互，通常用于调试容器运行时（如 containerd、CRI-O）。它可以查看和操作很多运行时相关的信息。
+下面是一个 **crictl 常用命令速查表**：
+
+---
+
+### ✅ **基本信息**
+| 命令 | 作用 |
+|------|------|
+| `crictl version` | 查看 crictl 和运行时版本 |
+| `crictl info` | 显示运行时详细信息（配置、cgroup、镜像存储路径等） |
+
+---
+
+### ✅ **Pod 操作**
+| 命令 | 作用 |
+|------|------|
+| `crictl pods` | 列出所有 Pod 沙箱 |
+| `crictl inspectp <pod-id>` | 查看 Pod 沙箱详细信息 |
+
+---
+
+### ✅ **容器操作**
+| 命令 | 作用 |
+|------|------|
+| `crictl ps` | 列出运行中的容器（加 `-a` 显示所有容器） |
+| `crictl inspect <container-id>` | 查看容器详细信息 |
+| `crictl exec <container-id> <command>` | 在容器中执行命令 |
+| `crictl logs <container-id>` | 查看容器日志 |
+| `crictl stop <container-id>` | 停止容器 |
+| `crictl rm <container-id>` | 删除容器 |
+
+---
+
+### ✅ **镜像操作**
+| 命令 | 作用 |
+|------|------|
+| `crictl images` | 列出镜像 |
+| `crictl inspecti <image-id>` | 查看镜像详细信息 |
+| `crictl pull <image>` | 拉取镜像 |
+| `crictl rmi <image-id>` | 删除镜像 |
+
+---
+
+### ✅ **资源与状态**
+| 命令 | 作用 |
+|------|------|
+| `crictl stats` | 查看容器资源使用情况（CPU、内存） |
+
+
+
 Preview:
 1. ETCD
 
@@ -111,6 +241,14 @@ find out the following information about etcd:
 Server private key location
 Server certificate expiration date
 Is client certificate authentication enabled
+
+---
+https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/
+
+etcdctl: This is the primary command-line client for interacting with etcd over a network. It is used for day-to-day operations such as managing keys and values, administering the cluster, checking health, and more.
+
+etcdutl: This is an administration utility designed to operate directly on etcd data files, including migrating data between etcd versions, defragmenting the database, restoring snapshots, and validating data consistency. For network operations, etcdctl should be used.
+
 
 2. Kube-Proxy iptables
 
@@ -129,3 +267,6 @@ Expose it on port 80 as a ClusterIP Service named check-ip-service. Remember/out
 Change the Service CIDR to 11.96.0.0/12 for the cluster
 
 Create a second Service named check-ip-service2 pointing to the same Pod
+
+
+### learn and set up 4 linux VM lab based on kubernetes-the-hard-way link-> https://github.com/kelseyhightower/kubernetes-the-hard-way
