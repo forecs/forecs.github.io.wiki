@@ -270,3 +270,27 @@ Create a second Service named check-ip-service2 pointing to the same Pod
 
 
 ### learn and set up 4 linux VM lab based on kubernetes-the-hard-way link-> https://github.com/kelseyhightower/kubernetes-the-hard-way
+
+
+### ETCD snapshot save
+`etcdctl snapshot save` 是用于保存 etcd 数据库快照的命令，而 **`--etcd-api=3`**（或 `ETCDCTL_API=3` 环境变量）必须指定的原因是：
+
+1.  **etcdctl 支持多个 API 版本**
+    *   etcdctl 工具可以操作 **v2 API** 和 **v3 API**。
+    *   etcdctl 在 v3 模式下才有 `snapshot` 子命令。
+    *   所以必须通过 `ETCDCTL_API=3` 环境变量或 `--endpoints` 配合明确指定 API 版本。
+
+### **正确示例**
+
+```bash
+# 设置环境变量方式
+export ETCDCTL_API=3
+etcdctl --endpoints=https://127.0.0.1:2379 \
+  --cacert=/etc/etcd/ca.crt \
+  --cert=/etc/etcd/etcd.crt \
+  --key=/etc/etcd/etcd.key \
+  snapshot save /backup/etcd-snapshot.db
+```
+
+### Find networking CNI plugin and its config file
+ By default the kubelet looks into /etc/cni/net.d to discover the CNI plugins. This will be the same on every controlplane and worker nodes.
