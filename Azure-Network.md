@@ -13,4 +13,7 @@ Key advantages prioritizing security, hybrid, and simplicity:
 Challenges:
 - Requires careful IP address planning to avoid overlaps or conflicts within VNets.
 - More costs based on the number of endpoints and data processed.
-- requires proper DNS setup to resolve service endpoints to private IP addresses. Use Azure Private DNS Zones to manage DNS resolution for Private Endpoints. For example, create a private DNS zone like privatelink.blob.core.windows.net for Azure Blob Storage.
+- requires proper DNS setup to resolve service endpoints to private IP addresses. Use Azure Private DNS Zones to manage DNS resolution for Private Endpoints. For example, create a private DNS zone like privatelink.blob.core.windows.net for Azure Blob Storage. 
+
+Use Case:
+When using Azure Private Link, you create a private endpoint in your virtual network (VNET) that maps to the Azure service for exmaple OpenAI service. This private endpoint uses an IP address from the VNET address space for the OpenAI service. As a result, traffic between your VNET and the OpenAI service traverses over the Microsoft backbone network, eliminating exposure to the public internet.
