@@ -44,7 +44,7 @@ Hybrid search: Combines keyword search and vector search.
 
 The key to using the RAG pattern in a prompt flow is to use an Index Lookup tool to retrieve data from an index so that subsequent tools in the flow can use the results to augment the prompt used to generate output from an LLM.
 
-custome skill: e.g. count the words in documents.
+custom skill: e.g. count the words in documents.
 
 **SAG** (search-augmented generation) ensures that the most relevant information is retrieved and integrated with the model's responses.
 
@@ -91,6 +91,7 @@ Language detection can then route user queries to the appropriate knowledge base
 ## AI Speech 
 Speech Synthesis Markup Language (SSML) is an XML-based markup language that you can use to fine-tune your text to speech output attributes such as pitch, pronunciation, speaking rate, volume, and more. It gives you more control and flexibility than plain text input.
 Example to add break :
+```code
 <speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="en-US">
     <voice name="en-US-AvaNeural">
         Welcome <break /> to text to speech.
@@ -98,7 +99,7 @@ Example to add break :
         Welcome <break time="750ms" /> to text to speech.
     </voice>
 </speak>
-
+```
 
 neural vs standard voice
 Speech Translation with neural voice customization allows for translations that preserve tone and intonation, enhancing the natural feel of the conversation. 
@@ -122,8 +123,13 @@ Tools can be attached at agent, thread, or run scope; narrower scopes override b
 
 ## Training attributes
 precision: the percentage of correct category.
+
 recall: the percentage of finding all in the dataset.
+
 temperature: more creative and diverse answers.
+
 top-p: limit possible choices
+
 intents: 对用户意图的分类
+
 utterances:Utterance（话语）是用户实际说的话，每个 utterance 都可以映射到一个或多个 intent。
